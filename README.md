@@ -33,6 +33,25 @@
 
 ---
 
+## 新增：v2 非结构化文档对照实验（PDF + DOCX + PNG，480 次评测）
+
+为回答“**当企业数据全是非结构化文档（PDF、Word 纪要、扫描图片、股权树、印章件）时，狭义本体论是否有增强作用？**”，我们在 [`v2_unstructured/`](v2_unstructured/README.md) 子目录完成了 **v2.0（55 份清晰语料）** 与 **v2.1（180 份无语义编号 + 同名李鬼 + 草稿撤销 + 5 层并购 + 红笔批注的高干扰语料）** 两阶段共 480 次实时评测（模型 `deepseek-v4.1-flash`，`temperature = 0.2`，0 报错）：
+
+- 完整实验设计、场景边界与成本拆解报告：[`v2_unstructured/docs/report_zh.md`](v2_unstructured/docs/report_zh.md)
+- v2 子项目说明与复现指南：[`v2_unstructured/README.md`](v2_unstructured/README.md)
+- 实测结果文件：[`v2_unstructured/results/pilot_r1/report.md`](v2_unstructured/results/pilot_r1/report.md)（v2.0）、[`v2_unstructured/results/hard_r1/report.md`](v2_unstructured/results/hard_r1/report.md)（v2.1）
+
+| 实验组 | v2.0 (55 份) | **v2.1 高干扰 (180 份)** | v2.1 平均 Tokens | v2.1 平均耗时 | 关键发现 |
+|---|---:|---:|---:|---:|---|
+| `owl_gold_kg`（人工精标完美本体） | 100.0% | **100.0%** (40/40) | **62,579** | **34.7s** | 唯一在**高噪多跳穿透 + 全库穷尽汇总**（`formal_graph` `100%` vs `76.9%`）中拉开显著收益的理论上限 |
+| `readme_index`（35 行大白话指南） | 100.0% | **92.5%** (37/40) | 109,670 | 63.2s | 在版本控制、多模态看图、本体外零碎条款上全部 **100% 满分**，仅 3 道全库图谱题因 18 轮探索上限惜败 |
+| `agentic_files`（裸文件探索 + 看图） | 92.5% | **90.0%** (36/40) | 133,388 | 81.8s | 强模型自主看图与跨文档检索即可稳拿 90% |
+| `naive_rag`（纯分块检索 + 扁平 OCR） | 97.5% | **90.0%** (36/40) | 243,550 | 46.8s | 红笔手改等视觉细节漏检，Token 消耗最高 |
+| `rag_owl_auto_kg`（RAG + 自动抽图谱） | 87.5% | **77.5%** (31/40) | 258,969 | 75.0s | **负优化（-12.5pp）**：自动建图 `F1 ≈ 0.75` 的残缺与误连边污染推理 |
+| `owl_auto_kg`（文件 + 自动抽图谱） | 85.0% | **77.5%** (31/40) | 131,365 | 77.6s | **显著垫底**：比 `readme_index` 低 **15.0pp**（$p=0.0312$），比 `owl_gold_kg` 低 **22.5pp**（$p=0.0039$） |
+
+---
+
 ## 二、仓库目录结构
 
 ```text
@@ -59,6 +78,7 @@ ontology-vs-readme-bench/
 │   └── cli.py                       # ovr-bench 命令行入口
 └── tests/
     └── test_integrity.py            # 数据库、OWL 闭包、SHACL 等价性及 CLI 冒烟测试
+└── v2_unstructured/                 # v2 非结构化（PDF + DOCX + PNG）6 组对照实验与 480 次评测结果
 ```
 
 ---

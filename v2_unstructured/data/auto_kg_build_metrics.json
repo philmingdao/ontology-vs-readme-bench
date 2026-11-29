@@ -1,0 +1,46 @@
+{
+  "model": "deepseek-v4.1-flash",
+  "build_latency_sec": 207.95,
+  "files_processed": 180,
+  "empty_filtered_docs": 118,
+  "parse_failures": 0,
+  "prompt_tokens": 491178,
+  "completion_tokens": 267638,
+  "total_tokens": 758816,
+  "fidelity_vs_gold": {
+    "auto_raw_triples": 424,
+    "gold_raw_triples": 401,
+    "organizations": {
+      "gold": 24,
+      "extracted": 28,
+      "tp": 20,
+      "precision": 0.7143,
+      "recall": 0.8333,
+      "f1": 0.7692
+    },
+    "parent_hierarchy_edges": {
+      "gold": 16,
+      "extracted": 17,
+      "tp": 12,
+      "precision": 0.7059,
+      "recall": 0.75,
+      "f1": 0.7273
+    },
+    "po_requests": {
+      "gold": 12,
+      "extracted": 13,
+      "tp": 12,
+      "precision": 0.9231,
+      "recall": 1.0,
+      "f1": 0.96
+    },
+    "certificates": {
+      "gold": 4,
+      "extracted": 5,
+      "tp": 4,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8889
+    }
+  }
+}

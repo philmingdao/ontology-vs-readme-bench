@@ -1,0 +1,141 @@
+@prefix : <http://meridian.example/v2/ont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://meridian.example/v2/ont> a owl:Ontology ;
+    rdfs:label "Meridian Enterprise Unstructured Document Ontology (v2)" .
+
+# ===========================================================================
+# 1. Organization Classes & Ownership Transitivity
+# ===========================================================================
+
+:Organization a owl:Class .
+:Vendor a owl:Class ; rdfs:subClassOf :Organization .
+:Customer a owl:Class ; rdfs:subClassOf :Organization .
+:IntercompanyOrg a owl:Class ; rdfs:subClassOf :Customer .
+:SanctionedOrg a owl:Class ; rdfs:subClassOf :Organization .
+:SanctionedVendor a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Vendor :SanctionedOrg ) ] .
+:SanctionedCustomer a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Customer :SanctionedOrg ) ] .
+:QualityHoldVendor a owl:Class ; rdfs:subClassOf :Vendor .
+
+:hasAncestorOrg a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:domain :Organization ;
+    rdfs:range :Organization .
+
+:directParentOrg a owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasAncestorOrg .
+
+:localStatus a owl:DatatypeProperty ;
+    rdfs:domain :Organization ;
+    rdfs:range xsd:string .
+
+:isDirectlySanctioned a owl:DatatypeProperty ;
+    rdfs:domain :Organization ;
+    rdfs:range xsd:boolean .
+
+:legalName a owl:DatatypeProperty ; rdfs:range xsd:string .
+:aliasName a owl:DatatypeProperty ; rdfs:range xsd:string .
+:formerName a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+# OWL 2 RL Sanctions Inheritance (direct status="B" / sanctioned OR transitive ancestor SanctionedOrg)
+[ a owl:Restriction ;
+  owl:onProperty :localStatus ;
+  owl:hasValue "B"^^xsd:string
+] rdfs:subClassOf :SanctionedOrg .
+
+[ a owl:Restriction ;
+  owl:onProperty :isDirectlySanctioned ;
+  owl:hasValue true
+] rdfs:subClassOf :SanctionedOrg .
+
+[ a owl:Restriction ;
+  owl:onProperty :hasAncestorOrg ;
+  owl:someValuesFrom :SanctionedOrg
+] rdfs:subClassOf :SanctionedOrg .
+
+[ a owl:Restriction ;
+  owl:onProperty :localStatus ;
+  owl:hasValue "H"^^xsd:string
+] rdfs:subClassOf :QualityHoldVendor .
+
+# ===========================================================================
+# 2. Product Taxonomy & Dual-Use Intersection
+# ===========================================================================
+
+:Product a owl:Class .
+:ControlledProduct a owl:Class ; rdfs:subClassOf :Product .
+:MedicalDevice a owl:Class ; rdfs:subClassOf :ControlledProduct .
+:ActiveMedicalDevice a owl:Class ; rdfs:subClassOf :MedicalDevice .
+:ImplantableDevice a owl:Class ; rdfs:subClassOf :ActiveMedicalDevice .
+:HazmatItem a owl:Class ; rdfs:subClassOf :ControlledProduct .
+:NuclearSource a owl:Class ; rdfs:subClassOf :HazmatItem .
+:IndustrialValve a owl:Class ; rdfs:subClassOf :Product .
+:CryogenicValve a owl:Class ; rdfs:subClassOf :IndustrialValve .
+:IndustrialController a owl:Class ; rdfs:subClassOf :Product .
+:StandardPart a owl:Class ; rdfs:subClassOf :Product .
+
+:isDualUse a owl:DatatypeProperty ;
+    rdfs:domain :Product ;
+    rdfs:range xsd:boolean .
+
+:requiresCertStandard a owl:DatatypeProperty ;
+    rdfs:domain :Product ;
+    rdfs:range xsd:string .
+
+:airForbidden a owl:DatatypeProperty ;
+    rdfs:domain :Product ;
+    rdfs:range xsd:boolean .
+
+[ a owl:Restriction ;
+  owl:onProperty :isDualUse ;
+  owl:hasValue true
+] rdfs:subClassOf :ControlledProduct .
+
+# ===========================================================================
+# 3. Contracts, Amendments, Certificates, Vouchers & PO Requests
+# ===========================================================================
+
+:Document a owl:Class .
+:Contract a owl:Class ; rdfs:subClassOf :Document .
+:Amendment a owl:Class ; rdfs:subClassOf :Document .
+:Certificate a owl:Class ; rdfs:subClassOf :Document .
+:ValidCertificate a owl:Class ; rdfs:subClassOf :Certificate .
+:ExpiredCertificate a owl:Class ; rdfs:subClassOf :Certificate .
+:InvoiceVoucher a owl:Class ; rdfs:subClassOf :Document .
+:WaiverScan a owl:Class ; rdfs:subClassOf :Document .
+:ValidWaiverScan a owl:Class ; rdfs:subClassOf :WaiverScan .
+:VoidedWaiverScan a owl:Class ; rdfs:subClassOf :WaiverScan .
+:PORequest a owl:Class .
+
+:sourceFile a owl:DatatypeProperty ; rdfs:range xsd:string .
+:supersedesDoc a owl:ObjectProperty ; rdfs:domain :Document ; rdfs:range :Document .
+:forEntity a owl:ObjectProperty ; rdfs:range :Organization .
+:forVendor a owl:ObjectProperty ; rdfs:domain :PORequest ; rdfs:range :Vendor .
+:forProduct a owl:ObjectProperty ; rdfs:domain :PORequest ; rdfs:range :Product .
+:hasCertificate a owl:ObjectProperty ; rdfs:domain :Vendor ; rdfs:range :Certificate .
+:certStandard a owl:DatatypeProperty ; rdfs:domain :Certificate ; rdfs:range xsd:string .
+:certStatus a owl:DatatypeProperty ; rdfs:domain :Certificate ; rdfs:range xsd:string .
+:poAmount a owl:DatatypeProperty ; rdfs:domain :PORequest ; rdfs:range xsd:decimal .
+:shippingMode a owl:DatatypeProperty ; rdfs:domain :PORequest ; rdfs:range xsd:string .
+:hasValidCapWaiver a owl:DatatypeProperty ; rdfs:domain :PORequest ; rdfs:range xsd:boolean .
+:waiverCapCeiling a owl:DatatypeProperty ; rdfs:domain :PORequest ; rdfs:range xsd:decimal .
+
+:effectivePaymentDays a owl:DatatypeProperty ; rdfs:range xsd:integer .
+:effectiveAnnualCap a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+:effectiveDiscountPct a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+:grossAmount a owl:DatatypeProperty ; rdfs:domain :InvoiceVoucher ; rdfs:range xsd:decimal .
+:creditAmount a owl:DatatypeProperty ; rdfs:domain :InvoiceVoucher ; rdfs:range xsd:decimal .
+
+[ a owl:Restriction ;
+  owl:onProperty :certStatus ;
+  owl:hasValue "VALID"^^xsd:string
+] rdfs:subClassOf :ValidCertificate .
+
+[ a owl:Restriction ;
+  owl:onProperty :certStatus ;
+  owl:hasValue "EXPIRED"^^xsd:string
+] rdfs:subClassOf :ExpiredCertificate .

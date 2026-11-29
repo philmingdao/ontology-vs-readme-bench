@@ -1,0 +1,148 @@
+@prefix : <http://meridian.example/v2/ont#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:MeridianV2Prefixes a sh:PrefixDeclaration ;
+    sh:declare [
+        sh:prefix "" ;
+        sh:namespace "http://meridian.example/v2/ont#"^^xsd:anyURI ;
+    ] ;
+    sh:declare [
+        sh:prefix "rdf" ;
+        sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ;
+    ] .
+
+:RuleR20Shape a sh:NodeShape ;
+    sh:targetClass :PORequest ;
+    sh:severity sh:Violation ;
+    :ruleId "R20" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "R20: Vendor is a SanctionedOrg (directly or inherited from an ancestor org in corporate hierarchy)." ;
+        sh:prefixes :MeridianV2Prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this :forVendor ?v .
+                ?v a :SanctionedOrg .
+            }
+        """ ;
+    ] .
+
+:RuleR21Shape a sh:NodeShape ;
+    sh:targetClass :PORequest ;
+    sh:severity sh:Violation ;
+    :ruleId "R21" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "R21: Vendor is placed on Quality Hold (status H)." ;
+        sh:prefixes :MeridianV2Prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this :forVendor ?v .
+                ?v a :QualityHoldVendor .
+            }
+        """ ;
+    ] .
+
+:RuleR22Shape a sh:NodeShape ;
+    sh:targetClass :PORequest ;
+    sh:severity sh:Violation ;
+    :ruleId "R22" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "R22: Non-hazmat Controlled/Dual-Use product shipped via AIR or EXPEDITED_AIR." ;
+        sh:prefixes :MeridianV2Prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this :forProduct ?p ;
+                      :shippingMode ?m .
+                ?p a :ControlledProduct .
+                FILTER (STR(?m) IN ("AIR", "EXPEDITED_AIR"))
+                FILTER NOT EXISTS { ?p a :HazmatItem . }
+            }
+        """ ;
+    ] .
+
+:RuleR23Shape a sh:NodeShape ;
+    sh:targetClass :PORequest ;
+    sh:severity sh:Violation ;
+    :ruleId "R23" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "R23: Hazmat/NuclearSource product shipped via AIR or EXPEDITED_AIR." ;
+        sh:prefixes :MeridianV2Prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this :forProduct ?p ;
+                      :shippingMode ?m .
+                ?p a :HazmatItem ;
+                   :airForbidden true .
+                FILTER (STR(?m) IN ("AIR", "EXPEDITED_AIR"))
+            }
+        """ ;
+    ] .
+
+:RuleR24Shape a sh:NodeShape ;
+    sh:targetClass :PORequest ;
+    sh:severity sh:Warning ;
+    :ruleId "R24" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "R24: Product requires quality certification standard missing or expired on vendor." ;
+        sh:prefixes :MeridianV2Prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this :forVendor ?v ;
+                      :forProduct ?p .
+                ?p :requiresCertStandard ?std .
+                FILTER NOT EXISTS {
+                    ?v :hasCertificate ?c .
+                    ?c a :ValidCertificate ;
+                       :certStandard ?std .
+                }
+            }
+        """ ;
+    ] .
+
+:RuleR25Shape a sh:NodeShape ;
+    sh:targetClass :PORequest ;
+    sh:severity sh:Warning ;
+    :ruleId "R25" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "R25: Controlled/Dual-Use PO exceeds $25,000 without valid cap extension scan." ;
+        sh:prefixes :MeridianV2Prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this :forProduct ?p ;
+                      :poAmount ?amt .
+                ?p a :ControlledProduct .
+                FILTER (?amt > 25000)
+                OPTIONAL { $this :hasValidCapWaiver ?w ; :waiverCapCeiling ?ceil . }
+                FILTER (!BOUND(?w) || ?w != true || !BOUND(?ceil) || ?amt > ?ceil)
+            }
+        """ ;
+    ] .
+
+:RuleR26Shape a sh:NodeShape ;
+    sh:targetClass :PORequest ;
+    sh:severity sh:Warning ;
+    :ruleId "R26" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "R26: Non-controlled PO exceeds active Q2 addendum cap of $75,000 without valid waiver." ;
+        sh:prefixes :MeridianV2Prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this :forProduct ?p ;
+                      :poAmount ?amt .
+                FILTER NOT EXISTS { ?p a :ControlledProduct . }
+                FILTER (?amt > 75000)
+                OPTIONAL { $this :hasValidCapWaiver ?w ; :waiverCapCeiling ?ceil . }
+                FILTER (!BOUND(?w) || ?w != true || !BOUND(?ceil) || ?amt > ?ceil)
+            }
+        """ ;
+    ] .

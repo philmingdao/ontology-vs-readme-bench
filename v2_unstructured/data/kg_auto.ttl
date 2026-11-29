@@ -1,0 +1,506 @@
+@prefix : <http://meridian.example/v2/ont#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:AMD_01A a :Amendment ;
+    :sourceFile "pdfs/DOC_2026_009.pdf"^^xsd:string ;
+    :supersedesDoc :CTR_01 .
+
+:AMD_02 a :Amendment ;
+    :sourceFile "pdfs/DOC_2026_010.pdf"^^xsd:string ;
+    :supersedesDoc :CTR_03 .
+
+:AMD_03A a :Amendment ;
+    :sourceFile "pdfs/DOC_2026_011.pdf"^^xsd:string ;
+    :supersedesDoc :CTR_06 .
+
+:AMD_03B a :Amendment ;
+    :sourceFile "pdfs/DOC_2026_012.pdf"^^xsd:string ;
+    :supersedesDoc :CTR_06 .
+
+:AMD_04 a :Amendment ;
+    :sourceFile "pdfs/DOC_2026_013.pdf"^^xsd:string ;
+    :supersedesDoc :CTR_08 .
+
+:CM_2001 a :InvoiceVoucher ;
+    :creditAmount 18500.0 ;
+    :forEntity :V_AP_L4 ;
+    :grossAmount 0.0 ;
+    :sourceFile "docx/REC_2026_012.docx"^^xsd:string,
+        "images/SCAN_019.png"^^xsd:string .
+
+:CM_2002 a :InvoiceVoucher ;
+    :creditAmount 9000.0 ;
+    :forEntity :AVC_DE ;
+    :grossAmount 0.0 ;
+    :sourceFile "docx/REC_2026_012.docx"^^xsd:string,
+        "images/SCAN_022.png"^^xsd:string .
+
+:CM_9004 a :InvoiceVoucher ;
+    :creditAmount 6000.0 ;
+    :forEntity :RK_TJ ;
+    :grossAmount 0.0 ;
+    :sourceFile "images/SCAN_028.png"^^xsd:string .
+
+:CTR_02 a :Contract ;
+    :effectiveAnnualCap 500000.0 ;
+    :effectiveDiscountPct 3.0 ;
+    :effectivePaymentDays 30 ;
+    :forEntity :V_SS_L2 ;
+    :sourceFile "pdfs/DOC_2025_002.pdf"^^xsd:string .
+
+:CTR_04 a :Contract ;
+    :effectiveAnnualCap 250000.0 ;
+    :effectiveDiscountPct 2.5 ;
+    :effectivePaymentDays 45 ;
+    :forEntity :V_GL_L2 ;
+    :sourceFile "pdfs/DOC_2025_004.pdf"^^xsd:string .
+
+:CTR_05 a :Contract ;
+    :effectiveAnnualCap 320000.0 ;
+    :effectiveDiscountPct 4.5 ;
+    :effectivePaymentDays 30 ;
+    :forEntity :V_BS_L2 ;
+    :sourceFile "docx/REC_2026_014.docx"^^xsd:string,
+        "pdfs/DOC_2025_005.pdf"^^xsd:string .
+
+:CTR_07 a :Contract ;
+    :effectiveAnnualCap 350000.0 ;
+    :effectiveDiscountPct 3.5 ;
+    :effectivePaymentDays 45 ;
+    :forEntity :C_OR_L4 ;
+    :sourceFile "docx/REC_2026_009.docx"^^xsd:string,
+        "pdfs/DOC_2025_007.pdf"^^xsd:string .
+
+:C_HRC_INT a :Customer,
+        :IntercompanyOrg ;
+    :aliasName "HRC-INT"^^xsd:string ;
+    :legalName "Horizon Robotics Corp."^^xsd:string .
+
+:EX_2026_09 a :PORequest ;
+    :forProduct :SKU_102 ;
+    :forVendor :V_GL_L2 ;
+    :hasValidCapWaiver true ;
+    :sourceFile "images/SCAN_011.png"^^xsd:string ;
+    :waiverCapCeiling 45000.0 .
+
+:INV_1001 a :InvoiceVoucher ;
+    :creditAmount 0.0 ;
+    :forEntity :V_SS_L2 ;
+    :grossAmount 142000.0 ;
+    :sourceFile "images/SCAN_017.png"^^xsd:string .
+
+:INV_1002 a :InvoiceVoucher ;
+    :creditAmount 0.0 ;
+    :forEntity :V_AP_L4 ;
+    :grossAmount 98500.0 ;
+    :sourceFile "images/SCAN_018.png"^^xsd:string .
+
+:INV_1003 a :InvoiceVoucher ;
+    :creditAmount 14000.0 ;
+    :forEntity :V_CR_L2 ;
+    :grossAmount 0.0,
+        64000.0 ;
+    :sourceFile "docx/REC_2026_012.docx"^^xsd:string,
+        "images/SCAN_020.png"^^xsd:string .
+
+:INV_1004 a :InvoiceVoucher ;
+    :creditAmount 0.0 ;
+    :forEntity :AVC_DE ;
+    :grossAmount 54000.0 ;
+    :sourceFile "images/SCAN_021.png"^^xsd:string .
+
+:INV_1005 a :InvoiceVoucher ;
+    :creditAmount 0.0 ;
+    :forEntity :V_AP_L4 ;
+    :grossAmount 72000.0 ;
+    :sourceFile "images/SCAN_023.png"^^xsd:string .
+
+:INV_1006 a :InvoiceVoucher ;
+    :creditAmount 0.0 ;
+    :forEntity :V_CR_L3 ;
+    :grossAmount 38000.0 ;
+    :sourceFile "images/SCAN_024.png"^^xsd:string .
+
+:INV_9003 a :InvoiceVoucher ;
+    :creditAmount 0.0 ;
+    :forEntity :RK_TJ ;
+    :grossAmount 46000.0 ;
+    :sourceFile "images/SCAN_027.png"^^xsd:string .
+
+:PO_U01 a :PORequest ;
+    :forProduct :SKU_103 ;
+    :forVendor :V_AP_L4 ;
+    :hasValidCapWaiver false ;
+    :poAmount 15000.0 ;
+    :shippingMode "SEA"^^xsd:string ;
+    :sourceFile "docx/REC_2026_020.docx"^^xsd:string .
+
+:PO_U02 a :PORequest ;
+    :forProduct :SKU_104 ;
+    :forVendor :V_HELVETIA_OPTICS ;
+    :hasValidCapWaiver true ;
+    :poAmount 82500.0 ;
+    :shippingMode "SEA"^^xsd:string ;
+    :sourceFile "docx/REC_2026_021.docx"^^xsd:string .
+
+:PO_U03 a :PORequest ;
+    :forProduct :SKU_102 ;
+    :forVendor :V_GL_L2 ;
+    :hasValidCapWaiver false ;
+    :poAmount 17000.0 ;
+    :shippingMode "GROUND"^^xsd:string ;
+    :sourceFile "docx/REC_2026_022.docx"^^xsd:string .
+
+:PO_U04 a :PORequest ;
+    :forProduct :SKU_106 ;
+    :forVendor :V_BS_L2 ;
+    :poAmount 18000.0 ;
+    :shippingMode "AIR"^^xsd:string ;
+    :sourceFile "docx/REC_2026_023.docx"^^xsd:string .
+
+:PO_U05 a :PORequest ;
+    :forProduct :SKU_105 ;
+    :forVendor :V_AP_ROOT ;
+    :poAmount 48000.0 ;
+    :shippingMode "EXPEDITED_AIR"^^xsd:string ;
+    :sourceFile "docx/REC_2026_024.docx"^^xsd:string .
+
+:PO_U06 a :PORequest ;
+    :forProduct :SKU_103 ;
+    :forVendor :V_Delta_Transit ;
+    :hasValidCapWaiver false ;
+    :poAmount 6000.0 ;
+    :shippingMode "SEA"^^xsd:string ;
+    :sourceFile "docx/REC_2026_025.docx"^^xsd:string .
+
+:PO_U07 a :PORequest ;
+    :forProduct :SKU_103 ;
+    :forVendor :V_RHINE_MICRO ;
+    :hasValidCapWaiver false ;
+    :poAmount 15000.0 ;
+    :shippingMode "GROUND"^^xsd:string ;
+    :sourceFile "docx/REC_2026_026.docx"^^xsd:string .
+
+:PO_U08 a :PORequest ;
+    :forProduct :SKU_103 ;
+    :forVendor :V_BS_L2 ;
+    :poAmount 18000.0 ;
+    :shippingMode "SEA"^^xsd:string ;
+    :sourceFile "docx/REC_2026_027.docx"^^xsd:string .
+
+:PO_U09 a :PORequest ;
+    :forProduct :SKU_103 ;
+    :forVendor :AVC_DE ;
+    :poAmount 12000.0 ;
+    :shippingMode "SEA"^^xsd:string ;
+    :sourceFile "docx/REC_2026_028.docx"^^xsd:string .
+
+:PO_U10 a :PORequest ;
+    :forProduct :SKU_102 ;
+    :forVendor :V_GL_L2 ;
+    :hasValidCapWaiver false ;
+    :poAmount 34000.0 ;
+    :shippingMode "GROUND"^^xsd:string ;
+    :sourceFile "docx/REC_2026_029.docx"^^xsd:string .
+
+:PO_U11 a :PORequest ;
+    :forProduct :SKU_103 ;
+    :forVendor :V_HELVETIA_OPTICS ;
+    :hasValidCapWaiver false ;
+    :poAmount 84000.0 ;
+    :shippingMode "SEA"^^xsd:string ;
+    :sourceFile "docx/REC_2026_030.docx"^^xsd:string .
+
+:PO_U12 a :PORequest ;
+    :forProduct :SKU_102 ;
+    :forVendor :V_BS_L2 ;
+    :hasValidCapWaiver false ;
+    :poAmount 17000.0 ;
+    :shippingMode "SEA"^^xsd:string ;
+    :sourceFile "docx/REC_2026_031.docx"^^xsd:string .
+
+:SKU_101 a :ImplantableDevice ;
+    :airForbidden false ;
+    :isDualUse false ;
+    :legalName "Titanium Ortho Fixator"^^xsd:string ;
+    :requiresCertStandard "ISO-13485"^^xsd:string .
+
+:SKU_102A a :StandardPart ;
+    :airForbidden false ;
+    :isDualUse false ;
+    :legalName "Cryo Valve Standard Trim"^^xsd:string .
+
+:SKU_104B a :StandardPart ;
+    :airForbidden false ;
+    :isDualUse false ;
+    :legalName "Micro-Pump Plastic Housing"^^xsd:string .
+
+:SKU_105C a :StandardPart ;
+    :airForbidden false ;
+    :isDualUse false ;
+    :legalName "Calibration Shield Bracket"^^xsd:string .
+
+:SKU_106M a :StandardPart ;
+    :isDualUse false ;
+    :legalName "Manual Weld Relay Kit"^^xsd:string .
+
+:V_HDO_DE a :Vendor ;
+    :aliasName "HDO-DE"^^xsd:string ;
+    :legalName "Helvetia Dental Optics GmbH"^^xsd:string ;
+    :localStatus "H"^^xsd:string .
+
+:V_NG_L2 a :Vendor ;
+    :directParentOrg :V_NG_ROOT ;
+    :legalName "GreatLakes Cryogenics"^^xsd:string .
+
+:V_PACIFIC_VALVE a :Vendor ;
+    :legalName "Pacific Valve"^^xsd:string .
+
+:CERT_01 a :Certificate ;
+    :certStandard "ISO-13485"^^xsd:string ;
+    :certStatus "VALID"^^xsd:string ;
+    :sourceFile "pdfs/DOC_2025_018.pdf"^^xsd:string .
+
+:CERT_02 a :Certificate ;
+    :certStandard "ISO-13485"^^xsd:string ;
+    :certStatus "VALID"^^xsd:string ;
+    :sourceFile "pdfs/DOC_2025_019.pdf"^^xsd:string .
+
+:CERT_03 a :Certificate ;
+    :certStandard "ISO-9001"^^xsd:string ;
+    :certStatus "EXPIRED"^^xsd:string ;
+    :sourceFile "docx/REC_2026_010.docx"^^xsd:string,
+        "docx/REC_2026_017.docx"^^xsd:string .
+
+:CERT_04 a :Certificate ;
+    :certStandard "ISO-9001"^^xsd:string ;
+    :certStatus "VALID"^^xsd:string ;
+    :sourceFile "docx/REC_2026_014.docx"^^xsd:string,
+        "pdfs/DOC_2025_021.pdf"^^xsd:string .
+
+:CERT_EU_91 a :Certificate ;
+    :certStandard "ISO-9001"^^xsd:string ;
+    :certStatus "VALID"^^xsd:string ;
+    :sourceFile "pdfs/DOC_2026_022.pdf"^^xsd:string .
+
+:CTR_01 a :Contract ;
+    :effectiveAnnualCap 220000.0 ;
+    :effectiveDiscountPct 6.5 ;
+    :effectivePaymentDays 60 ;
+    :forEntity :V_AP_L4 ;
+    :sourceFile "pdfs/DOC_2025_001.pdf"^^xsd:string,
+        "pdfs/DOC_2026_009.pdf"^^xsd:string .
+
+:CTR_03 a :Contract ;
+    :effectiveAnnualCap 450000.0 ;
+    :effectiveDiscountPct 8.0 ;
+    :effectivePaymentDays 45 ;
+    :forEntity :V_AP_L4 ;
+    :sourceFile "pdfs/DOC_2025_003.pdf"^^xsd:string,
+        "pdfs/DOC_2026_010.pdf"^^xsd:string .
+
+:CTR_08 a :Contract ;
+    :effectiveAnnualCap 540000.0 ;
+    :effectiveDiscountPct 6.0 ;
+    :effectivePaymentDays 30 ;
+    :forEntity :C_SFS_01 ;
+    :sourceFile "pdfs/DOC_2025_008.pdf"^^xsd:string,
+        "pdfs/DOC_2026_013.pdf"^^xsd:string .
+
+:C_MN_L2 a :Customer ;
+    :aliasName "MN-PAC"^^xsd:string ;
+    :directParentOrg :C_MN_ROOT ;
+    :legalName "MedNova Pacific Pte."^^xsd:string .
+
+:C_MN_L3 a :Customer ;
+    :aliasName "HVD-03"^^xsd:string ;
+    :directParentOrg :C_MN_L2 ;
+    :legalName "HarborView Diagnostics"^^xsd:string .
+
+:C_MN_ROOT a :Customer ;
+    :legalName "MedNova Holdings Inc."^^xsd:string .
+
+:C_OR_L2 a :Customer ;
+    :aliasName "OR-EU"^^xsd:string ;
+    :directParentOrg :C_OR_ROOT ;
+    :legalName "Orion Europe GmbH"^^xsd:string .
+
+:C_OR_L3 a :Customer ;
+    :aliasName "DCL-03"^^xsd:string ;
+    :directParentOrg :C_OR_L2 ;
+    :legalName "Danube Clinical Labs"^^xsd:string .
+
+:C_OR_L4 a :Customer ;
+    :aliasName "Project Danube Clinic"^^xsd:string ;
+    :directParentOrg :C_OR_L3 ;
+    :legalName "Vienna Vascular Care"^^xsd:string .
+
+:C_OR_ROOT a :Customer ;
+    :isDirectlySanctioned true ;
+    :legalName "Orion Global Health Plc"^^xsd:string ;
+    :localStatus "B"^^xsd:string .
+
+:C_SFS_01 a :Customer ;
+    :legalName "Summit Foundry Systems"^^xsd:string .
+
+:SKU_104 a :ActiveMedicalDevice,
+        :Product ;
+    :airForbidden false ;
+    :isDualUse false ;
+    :legalName "Precision Micro-Pump M9"^^xsd:string ;
+    :requiresCertStandard "ISO-13485"^^xsd:string .
+
+:SKU_105 a :NuclearSource ;
+    :airForbidden false,
+        true ;
+    :isDualUse true ;
+    :legalName "Cobalt-60 Calibration Isotope"^^xsd:string,
+        "Cobalt-60 Isotope"^^xsd:string ;
+    :requiresCertStandard "ISO-13485"^^xsd:string .
+
+:SKU_106 a :IndustrialController ;
+    :airForbidden true ;
+    :isDualUse true ;
+    :legalName "Automated Weld Controller"^^xsd:string,
+        "Weld Controller"^^xsd:string ;
+    :requiresCertStandard "ISO-9001"^^xsd:string .
+
+:V_AP_L2 a :Vendor ;
+    :directParentOrg :V_AP_ROOT ;
+    :hasCertificate :CERT_01 ;
+    :legalName "Alps BioSensors GmbH"^^xsd:string .
+
+:V_AP_L3 a :Vendor ;
+    :directParentOrg :V_AP_L2 ;
+    :legalName "Rhine MicroElectronics"^^xsd:string ;
+    :localStatus "H"^^xsd:string .
+
+:V_CR_L3 a :Vendor ;
+    :aliasName "DT-L3"^^xsd:string,
+        "Delta Transit"^^xsd:string ;
+    :directParentOrg :V_CR_L2,
+        :V_CR_ROOT ;
+    :legalName "Delta BioTransit Co."^^xsd:string,
+        "Delta Transit"^^xsd:string .
+
+:V_HS_L3 a :Vendor ;
+    :aliasName "HS-L3"^^xsd:string,
+        "Harbor Seals"^^xsd:string,
+        "Project Spark"^^xsd:string ;
+    :legalName "Harbor Seals & Gaskets Inc."^^xsd:string .
+
+:V_RHINE_MICRO a :Vendor ;
+    :aliasName "RM-EU"^^xsd:string,
+        "Rhine Micro"^^xsd:string ;
+    :legalName "Rhine Micro"^^xsd:string,
+        "Rhine MicroElectronics S.A."^^xsd:string ;
+    :localStatus "H"^^xsd:string .
+
+:V_SS_L3 a :Vendor ;
+    :directParentOrg :V_SS_L2 ;
+    :legalName "Harbor Seals & Gaskets"^^xsd:string .
+
+:CTR_06 a :Contract ;
+    :effectiveAnnualCap 750000.0 ;
+    :effectiveDiscountPct 7.0 ;
+    :effectivePaymentDays 60 ;
+    :forEntity :C_MN_L3 ;
+    :sourceFile "pdfs/DOC_2025_006.pdf"^^xsd:string,
+        "pdfs/DOC_2026_011.pdf"^^xsd:string .
+
+:V_AP_ROOT a :Vendor ;
+    :legalName "Alps Bio"^^xsd:string,
+        "Apex MedTech Group AG"^^xsd:string .
+
+:V_CR_L2 a :Vendor ;
+    :aliasName "RBC-02"^^xsd:string ;
+    :directParentOrg :V_CR_ROOT ;
+    :hasCertificate :CERT_EU_91 ;
+    :legalName "GreatLakes Cryogenics Europe B.V."^^xsd:string,
+        "RedBay ColdChain Services"^^xsd:string,
+        "RedBay ColdChain Svcs"^^xsd:string .
+
+:V_CR_ROOT a :Vendor ;
+    :aliasName "CR-ROOT"^^xsd:string ;
+    :formerName "RedBay Fr."^^xsd:string,
+        "RedBay Freight Holdings"^^xsd:string ;
+    :isDirectlySanctioned true ;
+    :legalName "Crimson Horizon Logistics"^^xsd:string,
+        "Crimson Horizon Logistics Ltd."^^xsd:string,
+        "RedBay Freight Holdings"^^xsd:string ;
+    :localStatus "B"^^xsd:string .
+
+:V_HELVETIA_OPTICS a :Vendor ;
+    :legalName "Helvetia Optics"^^xsd:string .
+
+:V_NG_ROOT a :Vendor ;
+    :legalName "NorthGrid Automation"^^xsd:string .
+
+:AVC_DE a :Vendor ;
+    :aliasName "AVC-DE"^^xsd:string,
+        "Alpine Valve"^^xsd:string ;
+    :directParentOrg :V_HS_L3 ;
+    :formerName "Helvetic Flow Parts GmbH"^^xsd:string ;
+    :legalName "Alpine Valve Components GmbH"^^xsd:string .
+
+:V_SS_L2 a :Vendor ;
+    :aliasName "PV-L2"^^xsd:string ;
+    :directParentOrg :V_BS_L2 ;
+    :formerName "EastSea"^^xsd:string,
+        "EastSea Valve Works"^^xsd:string ;
+    :legalName "EastSea Valve Works"^^xsd:string,
+        "Pacific Valve Precision Co."^^xsd:string .
+
+:SKU_102 a :CryogenicValve,
+        :Product ;
+    :airForbidden false ;
+    :isDualUse false,
+        true ;
+    :legalName "Cryo Valve Assembly Pro"^^xsd:string ;
+    :requiresCertStandard "ISO-9001"^^xsd:string .
+
+:V_GL_L2 a :Vendor ;
+    :aliasName "GL Cryo"^^xsd:string,
+        "GL-L2"^^xsd:string ;
+    :hasCertificate :CERT_03 ;
+    :legalName "GL Cryo"^^xsd:string,
+        "GreatLakes Cryogenics LLC"^^xsd:string .
+
+:V_BS_L2 a :Vendor ;
+    :aliasName "BS-L2"^^xsd:string,
+        "Boreal"^^xsd:string,
+        "SS-ROOT"^^xsd:string,
+        "StarSea Group"^^xsd:string ;
+    :directParentOrg :V_NG_ROOT ;
+    :formerName "Nordic Probe"^^xsd:string,
+        "Nordic Probe Corp."^^xsd:string ;
+    :hasCertificate :CERT_04 ;
+    :isDirectlySanctioned true ;
+    :legalName "Boreal"^^xsd:string,
+        "Boreal Sensor Systems"^^xsd:string,
+        "Boreal Sensor Systems Inc."^^xsd:string,
+        "Nordic Probe Corp."^^xsd:string,
+        "StarSea Holdings Ltd."^^xsd:string ;
+    :localStatus "B"^^xsd:string .
+
+:SKU_103 a :Product,
+        :StandardPart ;
+    :airForbidden false ;
+    :isDualUse false ;
+    :legalName "High-Temp Seal Kit"^^xsd:string .
+
+:V_AP_L4 a :Vendor ;
+    :aliasName "HO-L4"^^xsd:string,
+        "RK-SZ"^^xsd:string,
+        "Ruikang"^^xsd:string,
+        "Suzhou Ruikang"^^xsd:string ;
+    :directParentOrg :V_AP_L3,
+        :V_SS_L3 ;
+    :hasCertificate :CERT_02 ;
+    :legalName "Helvetia Surgical Optics"^^xsd:string,
+        "Helvetia Surgical Optics Ltd."^^xsd:string,
+        "Ruikang Precision Instruments Suzhou Ltd."^^xsd:string,
+        "Ruikang Precision Suzhou"^^xsd:string,
+        "Suzhou Ruikang"^^xsd:string ;
+    :localStatus "A"^^xsd:string .
+
